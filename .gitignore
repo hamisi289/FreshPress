@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+venv/
+backend/venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite
+
+# Next.js generated files
+.next/
+frontend/.next/
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+
+# Editor
+.vscode/
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# TypeScript generated files
+*.tsbuildinfo

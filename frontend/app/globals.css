@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased bg-gray-50;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-4;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-green-600 to-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105;
+  }
+  
+  /* Dashboard card with strong border and hover effect */
+  .dashboard-card {
+    @apply bg-white rounded-xl p-4 border-2 border-gray-300 shadow-md hover:shadow-lg hover:border-green-400 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer;
+  }
+  
+  .dashboard-card-static {
+    @apply bg-white rounded-xl p-4 border-2 border-gray-300 shadow-md hover:shadow-lg hover:border-green-400 hover:-translate-y-0.5 transition-all duration-200;
+  }
+  
+  /* Strong card for all pages */
+  .strong-card {
+    @apply bg-white rounded-xl shadow-md border-2 border-gray-300 hover:shadow-lg hover:border-green-400 transition-all duration-200;
+  }
+  
+  .strong-card-hover {
+    @apply bg-white rounded-xl shadow-md border-2 border-gray-300 hover:shadow-lg hover:border-green-400 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer;
+  }
+}
+
+/* Global override for old card classes to improve visibility */
+.bg-white.rounded-lg.shadow-sm.border.border-gray-200\/50 {
+  border-width: 2px !important;
+  border-color: #d1d5db !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.bg-white.rounded-lg.shadow-sm.border.border-gray-200\/50:hover {
+  border-color: #10b981 !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  transform: translateY(-1px) !important;
+}
+
+@layer utilities {
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-slideDown {
+    animation: slideDown 0.3s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  
+  .animate-bounce {
+    animation: bounce 2s infinite;
+  }
+}
