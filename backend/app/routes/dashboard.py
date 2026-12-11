@@ -9,15 +9,12 @@ from app.schemas.dashboard import (
     RecentOrder, UpcomingPickup
 )
 from app.schemas.common import ApiResponse
+from app.core.config import SECRET_KEY, ALGORITHM
 import os
 from jose import jwt, JWTError
 from fastapi import Header
 
 router = APIRouter(prefix="/dashboard", tags=["Dashboard"])
-
-# JWT configuration
-SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-change-this")
-ALGORITHM = "HS256"
 
 def get_current_user(authorization: str = Header(...), db: Session = Depends(get_db)):
     """

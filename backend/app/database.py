@@ -1,7 +1,12 @@
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, text, inspect
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 # Database URL from environment variable, default to SQLite
 SQLALCHEMY_DATABASE_URL = os.getenv(

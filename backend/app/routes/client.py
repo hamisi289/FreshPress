@@ -4,6 +4,7 @@ from sqlalchemy import func, desc
 from datetime import datetime, timedelta
 from typing import Optional, List
 
+from app.core.config import SECRET_KEY, ALGORITHM
 from app.database import get_db
 from app.routes.auth import get_current_user
 from app.models.user import User
@@ -172,7 +173,7 @@ def change_password(
     db: Session = Depends(get_db)
 ):
     """Change the current user's password."""
-    from app.routes.auth import pwd_context, verify_password
+    from app.routes.auth import hash_password, verify_password
 
     current = password_data.get('currentPassword') or password_data.get('current_password')
     new = password_data.get('newPassword') or password_data.get('new_password')
@@ -186,7 +187,7 @@ def change_password(
     if len(new) < 6:
         raise HTTPException(status_code=400, detail="New password must be at least 6 characters")
 
-    current_user.password_hash = pwd_context.hash(new)
+    current_user.password_hash = hash_password(new)
     db.commit()
 
     return ApiResponse(data={"success": True}, message="Password changed successfully")
@@ -217,9 +218,6 @@ def recover_password(recover_data: dict, db: Session = Depends(get_db)):
 def create_recover_token(user_id: int) -> str:
     from datetime import timedelta as _td
     from jose import jwt
-    import os
-    SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-change-this")
-    ALGORITHM = "HS256"
     expire = datetime.utcnow() + _td(hours=1)
     return jwt.encode({"sub": str(user_id), "type": "recover", "exp": expire}, SECRET_KEY, algorithm=ALGORITHM)
 

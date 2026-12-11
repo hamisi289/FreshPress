@@ -11,12 +11,9 @@ from app.schemas.common import ApiResponse
 import os
 import re
 
-router = APIRouter(prefix="/auth", tags=["Authentication"])
-SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-change-this")
-ALGORITHM = "HS256"
+from app.core.config import SECRET_KEY, ALGORITHM, ADMIN_EMAILS
 
-# Hardcoded admin emails
-ADMIN_EMAILS = ["hamisikhalid18@gmail.com"]
+router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 def is_admin_email(email: str) -> bool:
     """Check if email belongs to an admin"""
